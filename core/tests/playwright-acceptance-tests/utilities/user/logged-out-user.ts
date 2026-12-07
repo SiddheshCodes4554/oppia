@@ -29,8 +29,13 @@ const blogUrl = testConstants.URLs.Blog;
 const baseUrl = testConstants.URLs.BaseURL;
 const classroomsPageUrl = testConstants.URLs.ClassroomsPage;
 const communityLibraryUrl = testConstants.URLs.CommunityLibrary;
+const creatorDashboardUrl = testConstants.URLs.CreatorDashboard;
 const homeUrl = testConstants.URLs.Home;
+const learnerDashboardUrl = testConstants.URLs.LearnerDashboard;
+const moderatorPageUrl = testConstants.URLs.ModeratorPage;
+const preferencesPageUrl = testConstants.URLs.Preferences;
 const privacyPolicyUrl = testConstants.URLs.PrivacyPolicy;
+const topicsAndSkillsDashboardUrl = testConstants.URLs.TopicAndSkillsDashboard;
 const allAboutCookiesUrl = testConstants.URLs.ExternalLink.AboutCookies;
 // The Privacy Policy page links to this address, which redirects to
 // testConstants.URLs.GoogleAnalytics.PartnerPolicies.
@@ -4231,6 +4236,48 @@ export class LoggedOutUser extends BaseUser {
     ) {
       await this.expectElementToBeVisible(blogSuggestedForYouHeadingSelector);
     }
+  }
+
+  /**
+   * Navigates to the Creator Dashboard.
+   * @param {boolean} verifyURL - Whether to verify the URL after navigation.
+   */
+  async navigateToCreatorDashboard(verifyURL: boolean = true): Promise<void> {
+    await this.goto(creatorDashboardUrl, verifyURL);
+  }
+
+  /**
+   * Navigates to the Moderator Page.
+   * @param {boolean} verifyURL - Whether to verify the URL after navigation.
+   */
+  async navigateToModeratorPage(verifyURL: boolean = true): Promise<void> {
+    await this.goto(moderatorPageUrl, verifyURL);
+  }
+
+  /**
+   * Navigates to the Preferences Page.
+   * @param {boolean} verifyURL - Whether to verify the URL after navigation.
+   */
+  async navigateToPreferencesPage(verifyURL: boolean = true): Promise<void> {
+    await this.goto(preferencesPageUrl, verifyURL);
+  }
+
+  /**
+   * Navigates to the Topics and Skills Dashboard Page.
+   * @param {boolean} verifyURL - Whether to verify the URL after navigation.
+   */
+  async navigateToTopicsAndSkillsDashboardPage(
+    verifyURL: boolean = true
+  ): Promise<void> {
+    await this.goto(topicsAndSkillsDashboardUrl, verifyURL);
+  }
+
+  /**
+   * Navigates to the Learner Dashboard.
+   * @param {boolean} verifyURL - Whether to verify the URL after navigation.
+   */
+  async navigateToLearnerDashboard(verifyURL: boolean = true): Promise<void> {
+    await this.goto(learnerDashboardUrl, verifyURL);
   }
 }
 
