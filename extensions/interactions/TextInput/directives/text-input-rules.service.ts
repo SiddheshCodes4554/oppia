@@ -27,17 +27,23 @@ import {TextInputRuleInputs} from 'interactions/rule-input-defs';
 })
 export class TextInputRulesService {
   constructor(private nws: NormalizeWhitespacePipe) {}
+
+  private normalizeText(text: string): string {
+    // Keyboards can encode the same accented letter as one or more code points.
+    return this.nws.transform(text).toLowerCase().normalize('NFC');
+  }
+
   Equals(answer: TextInputAnswer, inputs: TextInputRuleInputs): boolean {
-    const normalizedAnswer = this.nws.transform(answer).toLowerCase();
+    const normalizedAnswer = this.normalizeText(answer);
     return inputs.x.normalizedStrSet.some(
-      input => this.nws.transform(input).toLowerCase() === normalizedAnswer
+      input => this.normalizeText(input) === normalizedAnswer
     );
   }
 
   FuzzyEquals(answer: TextInputAnswer, inputs: TextInputRuleInputs): boolean {
-    const normalizedAnswer = this.nws.transform(answer).toLowerCase();
+    const normalizedAnswer = this.normalizeText(answer);
     const normalizedInput = inputs.x.normalizedStrSet.map(input =>
-      this.nws.transform(input).toLowerCase()
+      this.normalizeText(input)
     );
 
     const hasEditDistanceEqualToOne = (
@@ -77,17 +83,17 @@ export class TextInputRulesService {
   }
 
   StartsWith(answer: TextInputAnswer, inputs: TextInputRuleInputs): boolean {
-    const normalizedAnswer = this.nws.transform(answer).toLowerCase();
+    const normalizedAnswer = this.normalizeText(answer);
     const normalizedInput = inputs.x.normalizedStrSet.map(input =>
-      this.nws.transform(input).toLowerCase()
+      this.normalizeText(input)
     );
     return normalizedInput.some(input => normalizedAnswer.indexOf(input) === 0);
   }
 
   Contains(answer: TextInputAnswer, inputs: TextInputRuleInputs): boolean {
-    const normalizedAnswer = this.nws.transform(answer).toLowerCase();
+    const normalizedAnswer = this.normalizeText(answer);
     const normalizedInput = inputs.x.normalizedStrSet.map(input =>
-      this.nws.transform(input).toLowerCase()
+      this.normalizeText(input)
     );
     return normalizedInput.some(input => normalizedAnswer.includes(input));
   }

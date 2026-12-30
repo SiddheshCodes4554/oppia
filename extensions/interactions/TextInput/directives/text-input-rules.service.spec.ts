@@ -60,6 +60,23 @@ describe('Text Input rules service', () => {
     };
   });
 
+  it('should match canonically equivalent text without ignoring accents', () => {
+    RULE_INPUT.x.normalizedStrSet = ['caf\u00e9'];
+
+    expect(tirs.Equals('CAFE\u0301', RULE_INPUT)).toBe(true);
+    expect(tirs.Equals('cafe', RULE_INPUT)).toBe(false);
+    expect(tirs.StartsWith('cafe\u0301 noir', RULE_INPUT)).toBe(true);
+    expect(tirs.Contains('un cafe\u0301 noir', RULE_INPUT)).toBe(true);
+  });
+
+  it('should normalize rule inputs before counting edits', () => {
+    RULE_INPUT.x.normalizedStrSet = ['cafe\u0301'];
+
+    expect(tirs.Equals('caf\u00e9', RULE_INPUT)).toBe(true);
+    expect(tirs.FuzzyEquals('caf\u00e9s', RULE_INPUT)).toBe(true);
+    expect(tirs.FuzzyEquals('caf\u00e9teria', RULE_INPUT)).toBe(false);
+  });
+
   it("should have a correct 'equals' rule", () => {
     expect(tirs.Equals('abc def', RULE_INPUT_EMPTY)).toBe(false);
 
